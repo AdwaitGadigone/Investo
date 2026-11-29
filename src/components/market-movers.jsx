@@ -81,7 +81,8 @@ function MoverList({ title, rows, badge }) {
 
 // Real large-cap movers only, filtered by market cap, not a microcap that spiked on no volume.
 export function MarketMovers({ data }) {
-  const [period, setPeriod] = useState("day");
+  // Day defaults to empty on weekends/holidays when markets are closed, week always has something to show.
+  const [period, setPeriod] = useState("week");
   const rows = data[period] ?? { gainers: [], losers: [], active: [] };
 
   return (

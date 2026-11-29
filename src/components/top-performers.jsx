@@ -8,7 +8,8 @@ import { StockLogo } from "@/components/stock-logo";
 import { PeriodPills } from "@/components/period-pills";
 
 export function TopPerformers({ data, compact = false, className = "mb-12" }) {
-  const [period, setPeriod] = useState("day");
+  // Day defaults to empty on weekends/holidays when markets are closed, week always has something to show.
+  const [period, setPeriod] = useState("week");
   const rows = data[period] ?? [];
 
   return (

@@ -7,7 +7,8 @@ import { PeriodPills } from "@/components/period-pills";
 
 // Yahoo's text search buries gold behind an unrelated company, so this is a direct shortcut.
 export function CommoditiesStrip({ commodities, periodChangesByTicker = {}, className = "mb-12" }) {
-  const [period, setPeriod] = useState("day");
+  // Day defaults to empty on weekends/holidays when markets are closed, week always has something to show.
+  const [period, setPeriod] = useState("week");
 
   if (commodities.length === 0) return null;
 
