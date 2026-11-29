@@ -9,7 +9,14 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+    // Default duration (1.2) is tuned to feel native, barely perceptible. Pushed up with a slower-start
+    // easing curve so each scroll tick visibly glides and settles instead of snapping, the "liquid" feel.
+    const lenis = new Lenis({
+      duration: 1.6,
+      easing: (t) => 1 - Math.pow(1 - t, 4),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+    });
 
     let frame;
     function raf(time) {
