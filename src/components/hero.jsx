@@ -48,7 +48,9 @@ export function Hero({ quotes, user }) {
             className="mt-8 text-xl text-text-muted leading-relaxed max-w-lg"
           >
             Everything already tracked in Discord, watchlists, portfolios, alerts,
-            synced here the instant you set it. No new account, no re-typing anything.
+            synced here the instant you set it. Plus an AI that reads the news and
+            tells you why a stock's rated the way it is, grounded in real data, not
+            a guess. No new account, no re-typing anything.
           </motion.p>
 
           <motion.div
@@ -119,6 +121,21 @@ export function Hero({ quotes, user }) {
           >
             <p className="font-mono text-xs text-text-muted">Alerts checked</p>
             <p className="font-mono text-lg font-bold text-warm">every 15 min</p>
+          </motion.div>
+
+          {/* Mirrors the alerts card on the opposite corner, same tossed-at-an-angle treatment. */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8, rotate: -8 }}
+            animate={{ opacity: 1, scale: 1, rotate: -5, y: [0, -8, 0] }}
+            transition={{
+              opacity: { duration: 0.6, delay: 0.9 },
+              scale: { duration: 0.6, delay: 0.9 },
+              y: { duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1.6 },
+            }}
+            className="absolute -top-6 -right-6 z-20 solid-overlay rounded-lg px-4 py-3"
+          >
+            <p className="font-mono text-xs text-text-muted">AI sentiment read</p>
+            <p className="font-mono text-lg font-bold text-cool">Bullish</p>
           </motion.div>
         </div>
       </div>
