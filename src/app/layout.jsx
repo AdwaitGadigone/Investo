@@ -39,7 +39,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL("https://investoweb.vercel.app"),
+  metadataBase: new URL("https://tradeinvesto.xyz"),
   title: {
     default: "Investo",
     // %s lets a page override just its own piece, e.g. a ticker page could become "AAPL · Investo".
@@ -50,7 +50,7 @@ export const metadata = {
   openGraph: {
     title: "Investo",
     description: DESCRIPTION,
-    url: "https://investoweb.vercel.app",
+    url: "https://tradeinvesto.xyz",
     siteName: "Investo",
     type: "website",
   },

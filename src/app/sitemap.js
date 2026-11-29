@@ -8,7 +8,7 @@ import { COMMODITIES } from "@/lib/market/commodities-config";
 // frequent crawl hint than the marketing pages, there are dozens of them and their content changes by the
 // minute anyway, a crawler re-checking hourly wouldn't catch that either way.
 export default async function sitemap() {
-  const base = "https://investoweb.vercel.app";
+  const base = "https://tradeinvesto.xyz";
   const now = new Date();
 
   const staticPages = [

@@ -1,6 +1,6 @@
 # Investo
 
-**Live site: [investoweb.vercel.app](https://investoweb.vercel.app)**
+**Live site: [tradeinvesto.xyz](https://tradeinvesto.xyz)**
 
 Investo is a stock and crypto tracker that lives in two places at once: a Discord bot and this
 website, both reading and writing the same data. Add a ticker to your watchlist on the site and
@@ -57,7 +57,7 @@ Postgres) as the website and supports:
   whatever ticker you mention
 - Posts a welcome message with a quick-start guide the moment it's added to a new server
 
-Invite it to your own server from the [About page](https://investoweb.vercel.app/about) on
+Invite it to your own server from the [About page](https://tradeinvesto.xyz/about) on
 the site.
 
 ## Stack

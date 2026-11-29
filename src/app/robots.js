@@ -6,6 +6,6 @@ export default function robots() {
       // Everything past login is per-account data, nothing there is useful to have indexed.
       disallow: ["/dashboard", "/watchlist", "/portfolio", "/news", "/ticker", "/select-server", "/no-servers"],
     },
-    sitemap: "https://investoweb.vercel.app/sitemap.xml",
+    sitemap: "https://tradeinvesto.xyz/sitemap.xml",
   };
 }
