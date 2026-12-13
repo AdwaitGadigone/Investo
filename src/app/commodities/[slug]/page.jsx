@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { getQuote } from "@/lib/market/yahoo";
-import { getCommodityBySlug } from "@/lib/market/commodities-config";
+import { getCommodityBySlug, COMMODITIES } from "@/lib/market/commodities-config";
 import { AppNav } from "@/components/app-nav";
 import { Footer } from "@/components/footer";
 import { GradientBlobs } from "@/components/gradient-blobs";
@@ -8,8 +8,15 @@ import { Reveal } from "@/components/reveal";
 import { BackButton } from "@/components/back-button";
 import { TradingViewChart } from "@/components/tradingview-chart";
 
-// Only notFound()s for a genuinely invalid slug, the chart below never needs our own data.
-export const dynamic = "force-dynamic";
+// Only 4 commodities ever exist, so these can be fully static instead of re-rendering per visit,
+// the quote inside still refreshes on its own cache below, no live data is lost by prerendering the shell.
+export function generateStaticParams() {
+  return COMMODITIES.map((c) => ({ slug: c.slug }));
+}
+
+// Revalidated in the background instead of on every request, was force-dynamic before which reran
+// the whole page (plus a fresh Yahoo call) on every single visit regardless of traffic volume.
+export const revalidate = 60;
 
 export default async function CommodityPage({ params }) {
   const { slug } = await params;
