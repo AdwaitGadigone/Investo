@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Instrument_Sans, IBM_Plex_Mono, Anton } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans, Geist_Mono, Anton } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
@@ -21,9 +21,10 @@ const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
 });
 
-// Monospace for prices/tickers so digits line up instead of jittering as they update.
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+// Monospace for prices/tickers so digits line up instead of jittering as they update,
+// cleaner and more modern than IBM Plex Mono's code-editor look.
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
@@ -65,7 +66,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${instrumentSans.variable} ${ibmPlexMono.variable} ${anton.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${instrumentSans.variable} ${geistMono.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
         {children}
