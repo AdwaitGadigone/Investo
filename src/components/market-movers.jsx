@@ -60,14 +60,14 @@ function MoverList({ title, rows, badge }) {
                   <Sparkline points={row.history} up={up} width={50} height={22} />
                 </div>
                 <span className="font-mono text-xs sm:text-sm text-right">${row.price.toFixed(2)}</span>
-                <span className={`hidden sm:inline font-mono text-xs text-right ${up ? "text-gain" : "text-loss"}`}>
+                <span className={`hidden sm:inline font-mono text-sm font-bold text-right ${up ? "text-gain" : "text-loss"}`}>
                   {pctText}
                 </span>
-                <span className={`hidden sm:inline font-mono text-xs text-right ${up ? "text-gain" : "text-loss"}`}>
+                <span className={`hidden sm:inline font-mono text-xs opacity-80 text-right ${up ? "text-gain" : "text-loss"}`}>
                   {dollarText}
                 </span>
                 <span className={`sm:hidden font-mono text-xs text-right ${up ? "text-gain" : "text-loss"}`}>
-                  {pctText}
+                  <span className="font-bold">{pctText}</span>
                   {dollarText && <><br />{dollarText}</>}
                 </span>
               </Link>

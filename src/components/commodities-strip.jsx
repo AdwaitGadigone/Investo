@@ -34,7 +34,7 @@ export function CommoditiesStrip({ commodities, periodChangesByTicker = {}, clas
               <p className="text-sm font-semibold">{c.label}</p>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="font-mono text-sm">${c.price.toFixed(2)}</span>
-                <span className={`font-mono text-xs ${up ? "text-gain" : "text-loss"}`}>
+                <span className={`font-mono text-sm font-bold ${up ? "text-gain" : "text-loss"}`}>
                   {changePct != null ? `${up ? "+" : ""}${changePct.toFixed(2)}%` : "-"}
                 </span>
               </div>
