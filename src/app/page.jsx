@@ -10,10 +10,12 @@ import { BottomCta } from "@/components/bottom-cta";
 import { DiscordSignInButton } from "@/components/discord-sign-in-button";
 import { MobileMenu } from "@/components/mobile-menu";
 import { getPreviewQuotes } from "@/lib/market/get-preview-quotes";
-import { getOptionalDiscordUser } from "@/lib/auth/get-discord-user";
 
+// No auth check here anymore, this is the single highest-traffic route on the whole site,
+// personalizing its CTA cost a Supabase round trip and forced full SSR on every single visit.
+// A logged-in visitor who clicks "sign in" again just gets an instant, consent-free redirect back.
 export default async function Home() {
-  const [quotes, user] = await Promise.all([getPreviewQuotes(), getOptionalDiscordUser()]);
+  const quotes = await getPreviewQuotes();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -39,26 +41,16 @@ export default async function Home() {
           <Link href="/about" className="hidden sm:inline text-sm text-text-muted hover:text-text transition-colors">
             About
           </Link>
-          {user ? (
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors whitespace-nowrap"
-            >
-              <span className="sm:hidden">Continue</span>
-              <span className="hidden sm:inline">Continue as {user.username}</span>
-            </Link>
-          ) : (
-            <DiscordSignInButton className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors" />
-          )}
+          <DiscordSignInButton className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors" />
         </div>
       </header>
 
       <TickerMarquee />
-      <Hero quotes={quotes} user={user} />
+      <Hero quotes={quotes} />
       <HowItWorks />
       <StatsStrip />
       <FeatureStrip />
-      <BottomCta user={user} />
+      <BottomCta />
       <Footer />
     </div>
   );

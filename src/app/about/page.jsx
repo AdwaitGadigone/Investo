@@ -1,12 +1,8 @@
-import Link from "next/link";
-import { Wordmark } from "@/components/wordmark";
 import { Footer } from "@/components/footer";
 import { AppNav } from "@/components/app-nav";
 import { GradientBlobs } from "@/components/gradient-blobs";
 import { Reveal } from "@/components/reveal";
 import { BackButton } from "@/components/back-button";
-import { DiscordSignInButton } from "@/components/discord-sign-in-button";
-import { getOptionalDiscordUser } from "@/lib/auth/get-discord-user";
 import { BOT_INVITE_URL } from "@/lib/config";
 
 const SOURCES = [
@@ -41,27 +37,12 @@ const STACK = [
   "Python and discord.py for the bot side",
 ];
 
-export default async function AboutPage() {
-  const user = await getOptionalDiscordUser();
-
+// No auth check here, a page with no personal content of its own doesn't need one, that was the
+// one thing forcing this whole static page through full per-request SSR instead of serving cached.
+export default function AboutPage() {
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Logged-in visitors get the same full nav header as every other page. */}
-      {user ? (
-        <AppNav />
-      ) : (
-        <header className="glass-overlay sticky top-0 z-40 px-6 py-5 flex items-center justify-between">
-          <Link href="/">
-            <Wordmark className="text-xl" />
-          </Link>
-          <div className="flex items-center gap-4">
-            <Link href="/bot" className="text-sm text-text-muted hover:text-text transition-colors">
-              Bot
-            </Link>
-            <DiscordSignInButton className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors" />
-          </div>
-        </header>
-      )}
+      <AppNav static />
 
       <main className="relative flex-1 overflow-hidden px-6 md:px-12 lg:px-16 py-16">
         <GradientBlobs variant="features" />

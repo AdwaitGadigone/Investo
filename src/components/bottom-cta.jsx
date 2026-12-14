@@ -5,7 +5,7 @@ import { DiscordSignInButton } from "@/components/discord-sign-in-button";
 import { GradientBlobs } from "@/components/gradient-blobs";
 import { TrendArrow } from "@/components/trend-arrow";
 
-export function BottomCta({ user }) {
+export function BottomCta() {
   return (
     <section className="relative overflow-hidden border-t border-border px-6 py-28 text-center">
       <GradientBlobs variant="cta" />

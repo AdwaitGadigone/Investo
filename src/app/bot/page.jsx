@@ -1,12 +1,8 @@
-import Link from "next/link";
-import { Wordmark } from "@/components/wordmark";
 import { AppNav } from "@/components/app-nav";
 import { Footer } from "@/components/footer";
 import { GradientBlobs } from "@/components/gradient-blobs";
 import { Reveal } from "@/components/reveal";
 import { BackButton } from "@/components/back-button";
-import { DiscordSignInButton } from "@/components/discord-sign-in-button";
-import { getOptionalDiscordUser } from "@/lib/auth/get-discord-user";
 import { BOT_INVITE_URL } from "@/lib/config";
 import {
   IconChart,
@@ -174,21 +170,10 @@ const SECTIONS = [
   },
 ];
 
-export default async function BotPage() {
-  const user = await getOptionalDiscordUser();
-
+export default function BotPage() {
   return (
     <div className="flex flex-col min-h-screen">
-      {user ? (
-        <AppNav />
-      ) : (
-        <header className="glass-overlay sticky top-0 z-40 px-6 py-5 flex items-center justify-between">
-          <Link href="/">
-            <Wordmark className="text-xl" />
-          </Link>
-          <DiscordSignInButton className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors" />
-        </header>
-      )}
+      <AppNav static />
 
       <main className="relative flex-1 overflow-hidden px-6 md:px-12 lg:px-16 py-16">
         <GradientBlobs variant="features" />

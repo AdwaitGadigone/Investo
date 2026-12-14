@@ -1,6 +1,5 @@
 import { Bricolage_Grotesque, Instrument_Sans, IBM_Plex_Mono, Anton } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import { SmoothScroll } from "@/components/smooth-scroll";
 import "./globals.css";
 
 // A display font with real personality, not another "Inter alternative" every AI tool uses.
@@ -69,7 +68,6 @@ export default function RootLayout({ children }) {
       className={`${bricolage.variable} ${instrumentSans.variable} ${ibmPlexMono.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-bg text-text font-sans">
-        <SmoothScroll />
         {children}
         <Analytics />
       </body>
