@@ -22,10 +22,11 @@ const instrumentSans = Instrument_Sans({
 });
 
 // Monospace for prices/tickers so digits line up instead of jittering as they update,
-// cleaner and more modern than IBM Plex Mono's code-editor look.
+// cleaner and more modern than IBM Plex Mono's code-editor look. It's a variable font,
+// no weight array, that tripped up this Next version's Turbopack font resolver on Vercel
+// (worked locally, failed only in the Vercel build) even though it built fine on this machine.
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
