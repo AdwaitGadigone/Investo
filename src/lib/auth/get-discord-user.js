@@ -2,12 +2,15 @@ import "server-only";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-// getUser(), not getClaims(): confirms the session against Supabase, not just an unverified JWT.
+// getSession(), not getUser(): proxy.js's getClaims() already verified this exact session's JWT
+// signature on this same request, a second network round-trip to Supabase here would just be
+// re-checking what the middleware already confirmed, doubling the auth cost of every page load.
 export async function getDiscordUser() {
   const supabase = await createClient();
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user;
 
   if (!user) redirect("/login");
 
@@ -27,8 +30,9 @@ export async function getDiscordUser() {
 export async function getOptionalDiscordUser() {
   const supabase = await createClient();
   const {
-    data: { user },
-  } = await supabase.auth.getUser();
+    data: { session },
+  } = await supabase.auth.getSession();
+  const user = session?.user;
   if (!user) return null;
 
   const identity = user.identities?.find((i) => i.provider === "discord");

@@ -17,12 +17,14 @@ const LINKS = [
   { href: "/bot", label: "Bot" },
 ];
 
-export async function AppNav() {
-  const [guilds, activeGuildId, user] = await Promise.all([
-    getAvailableGuilds(),
-    peekActiveGuildId(),
-    getOptionalDiscordUser(),
-  ]);
+// static=true skips every cookie/Supabase read, for pages like /about and /privacy that have no
+// personalized state of their own, pulling those reads into them was forcing a pure marketing page
+// into full per-request SSR for a nav button, instead of letting it serve as a cached static page.
+// A logged-in visitor there just sees a generic "Dashboard" link, same destination either way.
+export async function AppNav({ static: isStatic = false } = {}) {
+  const [guilds, activeGuildId, user] = isStatic
+    ? [[], null, null]
+    : await Promise.all([getAvailableGuilds(), peekActiveGuildId(), getOptionalDiscordUser()]);
 
   return (
     <header className="glass-overlay sticky top-0 z-40 px-6 py-5 flex items-center justify-between relative">
@@ -48,9 +50,16 @@ export async function AppNav() {
         {guilds.length > 1 && (
           <ServerSwitcher guilds={guilds} activeGuildId={activeGuildId} className="hidden sm:block" />
         )}
-        {/* AppNav now also renders on public pages a guest can reach, a bare "Sign out" button
-            with nothing to sign out of made no sense there, this branches on the real auth state. */}
-        {user ? (
+        {/* Static mode never knows the real auth state (that's the whole point), one link that works
+            either way: a signed-in visitor lands on their dashboard, a guest lands on its sign-in prompt. */}
+        {isStatic ? (
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors"
+          >
+            Dashboard
+          </Link>
+        ) : user ? (
           <SignOutButton className="border border-border px-4 py-2 text-sm font-medium rounded-full hover:border-discord hover:text-discord transition-colors" />
         ) : (
           <DiscordSignInButton className="flex items-center gap-2 bg-discord text-white text-sm font-semibold px-4 py-2 rounded-full hover:bg-discord-hover transition-colors" />

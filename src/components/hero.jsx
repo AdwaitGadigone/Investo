@@ -12,7 +12,7 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 };
 
-export function Hero({ quotes, user }) {
+export function Hero({ quotes }) {
   return (
     <main className="relative flex-1 overflow-hidden px-6 md:px-12 lg:px-16 py-16 lg:py-24">
       <div aria-hidden className="hero-photo absolute inset-0 -z-20" />
@@ -58,27 +58,10 @@ export function Hero({ quotes, user }) {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
-            {user ? (
-              <>
-                <Link
-                  href="/dashboard"
-                  className="flex items-center gap-3 bg-discord text-white text-lg font-semibold px-8 py-4 rounded-full hover:bg-discord-hover transition-colors shadow-lg shadow-discord/25"
-                >
-                  {/* One flex child, not two: flex gap adds unwanted space between separate text nodes/spans. */}
-                  <span>
-                    Continue<span className="hidden sm:inline"> as {user.username}</span>
-                  </span>
-                </Link>
-                <span className="text-sm text-text-muted">You're already signed in.</span>
-              </>
-            ) : (
-              <>
-                <DiscordSignInButton className="flex items-center gap-3 bg-discord text-white text-lg font-semibold px-8 py-4 rounded-full hover:bg-discord-hover transition-colors shadow-lg shadow-discord/25" />
-                <Link href="/dashboard" className="text-sm text-text-muted hover:text-text underline underline-offset-2 transition-colors">
-                  or browse without signing in
-                </Link>
-              </>
-            )}
+            <DiscordSignInButton className="flex items-center gap-3 bg-discord text-white text-lg font-semibold px-8 py-4 rounded-full hover:bg-discord-hover transition-colors shadow-lg shadow-discord/25" />
+            <Link href="/dashboard" className="text-sm text-text-muted hover:text-text underline underline-offset-2 transition-colors">
+              or browse without signing in
+            </Link>
           </motion.div>
         </motion.div>
 
