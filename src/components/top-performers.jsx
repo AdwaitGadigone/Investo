@@ -48,14 +48,14 @@ export function TopPerformers({ data, compact = false, className = "mb-12" }) {
                 <div className="hidden sm:block">
                   <Sparkline points={row.history} up={up} width={90} height={24} />
                 </div>
-                <span className={`hidden sm:inline font-mono text-sm text-right ${up ? "text-gain" : "text-loss"}`}>
+                <span className={`hidden sm:inline font-mono text-sm font-bold text-right ${up ? "text-gain" : "text-loss"}`}>
                   {pctText}
                 </span>
-                <span className={`hidden sm:inline font-mono text-sm text-right ${up ? "text-gain" : "text-loss"}`}>
+                <span className={`hidden sm:inline font-mono text-xs opacity-80 text-right ${up ? "text-gain" : "text-loss"}`}>
                   {dollarText}
                 </span>
                 <span className={`sm:hidden font-mono text-xs text-right ${up ? "text-gain" : "text-loss"}`}>
-                  {pctText}
+                  <span className="font-bold">{pctText}</span>
                   {dollarText && <><br />{dollarText}</>}
                 </span>
               </Link>
@@ -81,12 +81,12 @@ export function TopPerformers({ data, compact = false, className = "mb-12" }) {
                     {row.ticker}
                   </p>
                   <Sparkline points={row.history} up={up} width={110} height={30} />
-                  <p className={`font-mono text-sm mt-1 ${up ? "text-gain" : "text-loss"}`}>
+                  <p className={`font-mono text-base font-bold mt-1 ${up ? "text-gain" : "text-loss"}`}>
                     {up ? "+" : ""}
                     {row.changePct.toFixed(1)}%
                   </p>
                   {row.change != null && (
-                    <p className={`font-mono text-xs ${up ? "text-gain" : "text-loss"}`}>
+                    <p className={`font-mono text-xs opacity-80 ${up ? "text-gain" : "text-loss"}`}>
                       {up ? "+" : ""}${row.change.toFixed(2)}
                     </p>
                   )}

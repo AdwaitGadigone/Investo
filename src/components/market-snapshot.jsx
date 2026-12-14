@@ -22,7 +22,7 @@ export function MarketSnapshot({ indices }) {
             <span className="text-sm font-medium text-text-muted">{index.label}</span>
             {/* "pts" not "$", an index level is a weighted score, not a real price. */}
             <span className="font-mono text-sm">{index.price.toLocaleString()} pts</span>
-            <span className={`font-mono text-sm ${up ? "text-gain" : "text-loss"}`}>
+            <span className={`font-mono text-sm font-bold ${up ? "text-gain" : "text-loss"}`}>
               {up ? "+" : ""}
               {index.changePct.toFixed(2)}% today
             </span>

@@ -51,11 +51,15 @@ export function WatchlistCard({ ticker, quote, history, index, large = false, pe
             )}
             {pct != null && (
               <div className="flex items-center gap-1.5 mt-1">
-                <span className={`font-mono text-xs ${up ? "text-gain" : "text-loss"}`}>
+                <span className={`font-mono text-sm font-bold ${up ? "text-gain" : "text-loss"}`}>
                   {up ? "+" : ""}
                   {pct.toFixed(2)}%
-                  {amount != null && <> ({up ? "+" : ""}${amount.toFixed(2)})</>} {periodLabel}
                 </span>
+                {amount != null && (
+                  <span className={`font-mono text-xs opacity-80 ${up ? "text-gain" : "text-loss"}`}>
+                    ({up ? "+" : ""}${amount.toFixed(2)}) {periodLabel}
+                  </span>
+                )}
                 <Tooltip text={`Change over the selected time span (${periodLabel}), pick a different one above`} />
               </div>
             )}

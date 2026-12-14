@@ -316,20 +316,20 @@ export function PortfolioSection({
                           {formatPrice(row.price, row.currency)}
                         </span>
                         <div className={`hidden sm:block text-right font-mono ${todayUp ? "text-gain" : "text-loss"}`}>
-                          <p className="text-sm">{todayText}</p>
+                          <p className="text-base font-bold">{todayText}</p>
                           <p className="text-xs opacity-80">{todayDollarText || "-"}</p>
                         </div>
                         <span className="hidden sm:inline font-mono text-sm text-right">
                           {formatPrice(row.value, row.currency)}
                         </span>
                         <div className={`hidden sm:block text-right font-mono ${up ? "text-gain" : "text-loss"}`}>
-                          <p className="text-sm">{pctText}</p>
+                          <p className="text-base font-bold">{pctText}</p>
                           <p className="text-xs opacity-80">{dollarText}</p>
                         </div>
                         <span className={`sm:hidden font-mono text-xs text-right ${up ? "text-gain" : "text-loss"}`}>
                           {formatPrice(row.value, row.currency)}
                           <br />
-                          {pctText} P/L
+                          <span className="font-bold">{pctText}</span> P/L
                         </span>
                       </Link>
                       {showRemoveButton && (
