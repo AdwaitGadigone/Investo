@@ -40,3 +40,12 @@ export function getClientIp(request) {
   const parts = forwarded.split(",");
   return parts[parts.length - 1].trim();
 }
+
+// A Server Action is just a POST endpoint with no UI in front of it, a signed-in user (or a stolen/scripted
+// session) can call addWatchlistTicker/addAlertAction/buyPositionAction directly at machine speed, each one
+// a DB write plus a getQuote() that's a real Yahoo/Finnhub call on any ticker not already warm in cache.
+// One shared bucket per user across every mutation, not per action, so spreading calls across watchlist/
+// alerts/portfolio doesn't dodge it.
+export function isMutationRateLimited(userId) {
+  return isRateLimited(`mutate:${userId}`, 30, 60 * 1000);
+}
