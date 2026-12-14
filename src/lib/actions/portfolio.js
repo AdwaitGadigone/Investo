@@ -5,9 +5,11 @@ import { getDiscordUser } from "@/lib/auth/get-discord-user";
 import { getActiveGuildId } from "@/lib/auth/active-guild";
 import { buyPosition, editPosition, removePosition } from "@/lib/db";
 import { getQuote } from "@/lib/market/yahoo";
+import { isMutationRateLimited } from "@/lib/rate-limit";
 
 export async function buyPositionAction(formData) {
   const { discordId } = await getDiscordUser();
+  if (isMutationRateLimited(discordId)) return;
   const guildId = await getActiveGuildId();
   const ticker = formData.get("ticker")?.toString().toUpperCase().trim();
   const shares = parseFloat(formData.get("shares"));
@@ -30,6 +32,7 @@ export async function buyPositionAction(formData) {
 
 export async function editPositionAction(formData) {
   const { discordId } = await getDiscordUser();
+  if (isMutationRateLimited(discordId)) return;
   const guildId = await getActiveGuildId();
   const ticker = formData.get("ticker")?.toString().toUpperCase().trim();
   const shares = parseFloat(formData.get("shares"));
@@ -45,6 +48,7 @@ export async function editPositionAction(formData) {
 
 export async function removePositionAction(formData) {
   const { discordId } = await getDiscordUser();
+  if (isMutationRateLimited(discordId)) return;
   const guildId = await getActiveGuildId();
   const ticker = formData.get("ticker")?.toString();
   if (!ticker) return;

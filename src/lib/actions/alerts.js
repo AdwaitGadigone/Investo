@@ -5,9 +5,11 @@ import { getDiscordUser } from "@/lib/auth/get-discord-user";
 import { getActiveGuildId } from "@/lib/auth/active-guild";
 import { addAlert, removeAlert } from "@/lib/db";
 import { getQuote } from "@/lib/market/yahoo";
+import { isMutationRateLimited } from "@/lib/rate-limit";
 
 export async function addAlertAction(formData) {
   const { discordId } = await getDiscordUser();
+  if (isMutationRateLimited(discordId)) return;
   const guildId = await getActiveGuildId();
   const ticker = formData.get("ticker")?.toString().toUpperCase().trim();
   const direction = formData.get("direction")?.toString();
@@ -28,6 +30,7 @@ export async function addAlertAction(formData) {
 
 export async function removeAlertAction(formData) {
   const { discordId } = await getDiscordUser();
+  if (isMutationRateLimited(discordId)) return;
   const alertId = parseInt(formData.get("alert_id"), 10);
   if (!Number.isFinite(alertId)) return;
 
