@@ -17,7 +17,7 @@ export function PriceChart({ data, up }) {
         // No font-weight option exists, high contrast + bigger size is the closest to "bold".
         textColor: "#f2f2f0",
         fontSize: 13,
-        fontFamily: "'IBM Plex Mono', monospace",
+        fontFamily: "'Geist Mono', monospace",
       },
       grid: {
         vertLines: { visible: false },

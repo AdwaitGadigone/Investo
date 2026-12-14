@@ -121,7 +121,10 @@ export default async function TickerPage({ params, searchParams }) {
               <RangeSelector ticker={ticker} active={range} />
             </div>
             <div className="glass rounded-lg p-4 mb-10">
-              {history.length > 0 ? (
+              {/* CDRs (.NE tickers) come back from Yahoo with exactly one point, the live quote and
+                  nothing else, at every interval and range, that's one real data point to plot, which
+                  still draws as a single flat dot/line, not an actual chart. */}
+              {history.length > 1 ? (
                 <PriceChart data={history} up={up} />
               ) : (
                 <>
