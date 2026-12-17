@@ -1,5 +1,5 @@
 import { getDiscordUser } from "@/lib/auth/get-discord-user";
-import { getPortfolio } from "@/lib/db";
+import { getPortfolio, getInitialCapital } from "@/lib/db";
 import { getQuotes } from "@/lib/market/get-quotes";
 import { getHistory, getFxRatesFor } from "@/lib/market/yahoo";
 import { getPortfolioHistory } from "@/lib/market/portfolio-history";
@@ -13,6 +13,7 @@ import { PriceChart } from "@/components/price-chart";
 import { PortfolioRangeSelector } from "@/components/portfolio-range-selector";
 import { PortfolioSection } from "@/components/portfolio-section";
 import { AnimatedNumber } from "@/components/animated-number";
+import { InitialCapitalCard } from "@/components/initial-capital-card";
 
 export default async function PortfolioPage({ searchParams }) {
   const { range = "1mo" } = await searchParams;
@@ -22,10 +23,11 @@ export default async function PortfolioPage({ searchParams }) {
   const positions = await getPortfolio(guildId, discordId);
   const tickers = positions.map((p) => p.ticker);
 
-  const [quotes, history, tickerHistories] = await Promise.all([
+  const [quotes, history, tickerHistories, initialCapital] = await Promise.all([
     getQuotes(tickers),
     getPortfolioHistory(positions, range),
     Promise.all(tickers.map((ticker) => getHistory(ticker, "1mo"))),
+    getInitialCapital(discordId),
   ]);
   const quoteByTicker = Object.fromEntries(quotes.map((q) => [q.ticker, q]));
   const historyByTicker = Object.fromEntries(tickers.map((ticker, i) => [ticker, tickerHistories[i]]));
@@ -70,7 +72,7 @@ export default async function PortfolioPage({ searchParams }) {
         </h1>
 
         {positions.length > 0 && (
-          <Reveal className="grid gap-4 sm:grid-cols-3 mb-8">
+          <Reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
             <div className="glass rounded-lg p-5">
               <p className="text-xs text-text-muted mb-1">Total value</p>
               <p className="font-mono text-2xl font-bold">
@@ -99,6 +101,12 @@ export default async function PortfolioPage({ searchParams }) {
                 {totalCost ? ((totalPl / totalCost) * 100).toFixed(1) : "0.0"}%)
               </p>
             </div>
+            <InitialCapitalCard initialAmount={initialCapital} totalValue={totalValue} />
+          </Reveal>
+        )}
+        {positions.length === 0 && (
+          <Reveal className="grid gap-4 sm:grid-cols-3 mb-8">
+            <InitialCapitalCard initialAmount={initialCapital} totalValue={totalValue} />
           </Reveal>
         )}
 

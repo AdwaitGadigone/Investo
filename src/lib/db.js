@@ -47,6 +47,28 @@ export async function getPortfolio(guildId, userId) {
   return data;
 }
 
+// Self-reported, not derived from any trade, same table and meaning as the bot's /portfolio capital.
+// Table won't exist until the bot's next redeploy runs its schema migration, fail open to "unset" instead of crashing the page.
+export async function getInitialCapital(userId) {
+  const { data, error } = await supabaseAdmin
+    .from("portfolio_capital")
+    .select("initial_amount")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) {
+    console.error("getInitialCapital failed, treating as unset:", error.message);
+    return null;
+  }
+  return data?.initial_amount ?? null;
+}
+
+export async function setInitialCapital(userId, amount) {
+  const { error } = await supabaseAdmin
+    .from("portfolio_capital")
+    .upsert({ user_id: userId, initial_amount: amount });
+  if (error) throw error;
+}
+
 export async function getActiveAlerts(guildId, userId) {
   const { data, error } = await supabaseAdmin
     .from("alerts")
