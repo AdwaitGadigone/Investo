@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { getDiscordUser } from "@/lib/auth/get-discord-user";
 import { getActiveGuildId } from "@/lib/auth/active-guild";
-import { buyPosition, editPosition, removePosition } from "@/lib/db";
+import { buyPosition, editPosition, removePosition, setInitialCapital } from "@/lib/db";
 import { getQuote } from "@/lib/market/yahoo";
 import { isMutationRateLimited } from "@/lib/rate-limit";
 
@@ -55,4 +55,15 @@ export async function removePositionAction(formData) {
 
   await removePosition(guildId, discordId, ticker);
   revalidatePath("/dashboard");
+}
+
+// Same table and meaning as the bot's /portfolio capital, self-reported total put in, not derived from any trade.
+export async function setInitialCapitalAction(formData) {
+  const { discordId } = await getDiscordUser();
+  if (isMutationRateLimited(discordId)) return;
+  const amount = parseFloat(formData.get("amount"));
+  if (!Number.isFinite(amount) || amount <= 0) return;
+
+  await setInitialCapital(discordId, amount);
+  revalidatePath("/portfolio");
 }
