@@ -113,11 +113,21 @@ const SECTIONS = [
       },
       { cmd: "/portfolio sell <ticker> <shares>", body: "Log a sell, reduces or closes the position." },
       {
+        cmd: "/portfolio short <ticker> <shares> [price]",
+        body: "Open or add to a short position, leave price blank to use today's live price. You can't be long and short the same ticker at once.",
+      },
+      { cmd: "/portfolio cover <ticker> <shares>", body: "Buy back shares to reduce or close a short." },
+      {
         cmd: "/portfolio edit <ticker> [shares] [avg_cost]",
         body: "Correct the share count or average cost directly, no blending, for fixing a typo'd entry.",
       },
       { cmd: "/portfolio remove <ticker>", body: "Fully clear a position." },
+      {
+        cmd: "/portfolio capital <amount>",
+        body: "Set how much you've put in in total, shown as its own return next to your P/L, not derived from any trade.",
+      },
       { cmd: "/portfolio view", body: "See every holding with live profit/loss, plus your totals." },
+      { cmd: "/portfolio chart [range]", body: "An approximate chart of your total portfolio value over time." },
     ],
   },
   {
