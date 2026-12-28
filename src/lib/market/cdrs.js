@@ -11,6 +11,7 @@ export const CDRS = [
   { ticker: "ABBV.TO", underlying: "ABBV", tvSymbol: "NYSE:ABBV", name: "AbbVie" },
   { ticker: "AMD.TO", underlying: "AMD", tvSymbol: "NASDAQ:AMD", name: "Advanced Micro Devices" },
   { ticker: "AMZN.TO", underlying: "AMZN", tvSymbol: "NASDAQ:AMZN", name: "Amazon.com" },
+  { ticker: "AVGO.TO", underlying: "AVGO", tvSymbol: "NASDAQ:AVGO", name: "Broadcom" },
   { ticker: "BOFA.TO", underlying: "BAC", tvSymbol: "NYSE:BAC", name: "Bank of America" },
   { ticker: "BRK.TO", underlying: "BRK-B", tvSymbol: "NYSE:BRK.B", name: "Berkshire Hathaway" },
   { ticker: "COLA.TO", underlying: "KO", tvSymbol: "NYSE:KO", name: "Coca-Cola" },
@@ -29,6 +30,7 @@ export const CDRS = [
   { ticker: "MCD.TO", underlying: "MCD", tvSymbol: "NYSE:MCD", name: "McDonald's" },
   { ticker: "META.TO", underlying: "META", tvSymbol: "NASDAQ:META", name: "Meta Platforms" },
   { ticker: "MSFT.TO", underlying: "MSFT", tvSymbol: "NASDAQ:MSFT", name: "Microsoft" },
+  { ticker: "MU.TO", underlying: "MU", tvSymbol: "NASDAQ:MU", name: "Micron Technology" },
   { ticker: "NFLX.TO", underlying: "NFLX", tvSymbol: "NASDAQ:NFLX", name: "Netflix" },
   { ticker: "NKE.TO", underlying: "NKE", tvSymbol: "NYSE:NKE", name: "Nike" },
   { ticker: "NVDA.TO", underlying: "NVDA", tvSymbol: "NASDAQ:NVDA", name: "Nvidia" },
@@ -41,6 +43,7 @@ export const CDRS = [
   { ticker: "UPS.TO", underlying: "UPS", tvSymbol: "NYSE:UPS", name: "United Parcel Service" },
   { ticker: "VISA.TO", underlying: "V", tvSymbol: "NYSE:V", name: "Visa" },
   { ticker: "VZ.TO", underlying: "VZ", tvSymbol: "NYSE:VZ", name: "Verizon" },
+  { ticker: "WDC.TO", underlying: "WDC", tvSymbol: "NASDAQ:WDC", name: "Western Digital" },
   { ticker: "WMT.TO", underlying: "WMT", tvSymbol: "NASDAQ:WMT", name: "Walmart" },
 ];
 
@@ -48,14 +51,14 @@ export const CDRS = [
 // (watchlist/portfolio/tracked/alerts) onto their new .TO equivalent. Never used for anything live.
 export const RETIRED_NE_TO_TO = {
   "AAPL.NE": "AAPL.TO", "ABBV.NE": "ABBV.TO", "AMD.NE": "AMD.TO", "AMZN.NE": "AMZN.TO",
-  "BOFA.NE": "BOFA.TO", "BRK.NE": "BRK.TO", "COLA.NE": "COLA.TO", "COST.NE": "COST.TO",
+  "AVGO.NE": "AVGO.TO", "BOFA.NE": "BOFA.TO", "BRK.NE": "BRK.TO", "COLA.NE": "COLA.TO", "COST.NE": "COST.TO",
   "CRM.NE": "CRM.TO", "CSCO.NE": "CSCO.TO", "CVS.NE": "CVS.TO", "DIS.NE": "DIS.TO",
   "GOOG.NE": "GOOG.TO", "GS.NE": "GS.TO", "HD.NE": "HD.TO", "HON.NE": "HON.TO",
   "IBM.NE": "IBM.TO", "JPM.NE": "JPM.TO", "MA.NE": "MA.TO", "MCDS.NE": "MCD.TO",
-  "META.NE": "META.TO", "MSFT.NE": "MSFT.TO", "NFLX.NE": "NFLX.TO", "NKE.NE": "NKE.TO",
+  "META.NE": "META.TO", "MSFT.NE": "MSFT.TO", "MU.NE": "MU.TO", "NFLX.NE": "NFLX.TO", "NKE.NE": "NKE.TO",
   "NVDA.NE": "NVDA.TO", "PFE.NE": "PFE.TO", "PG.NE": "PG.TO", "PYPL.NE": "PYPL.TO",
   "SBUX.NE": "SBUX.TO", "TSLA.NE": "TSLA.TO", "UNH.NE": "UNH.TO", "UPS.NE": "UPS.TO",
-  "VISA.NE": "VISA.TO", "VZ.NE": "VZ.TO", "WMT.NE": "WMT.TO",
+  "VISA.NE": "VISA.TO", "VZ.NE": "VZ.TO", "WDC.NE": "WDC.TO", "WMT.NE": "WMT.TO",
 };
 
 // Membership, not a ".TO" suffix check: TSX also lists plain Canadian stocks (e.g. SHOP.TO), now that
