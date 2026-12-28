@@ -5,6 +5,7 @@ import { getQuotes } from "@/lib/market/get-quotes";
 import { getHistory, getMarketSnapshot, getCommodities, getFxRatesFor } from "@/lib/market/yahoo";
 import { getTopPerformers, getMarketMovers, getPeriodChanges } from "@/lib/market/discover";
 import { CRYPTOS } from "@/lib/market/crypto-config";
+import { isCdr } from "@/lib/market/cdrs";
 import { peekActiveGuildId } from "@/lib/auth/active-guild";
 import { AppNav } from "@/components/app-nav";
 import { Footer } from "@/components/footer";
@@ -54,7 +55,8 @@ export default async function DashboardPage() {
     await Promise.all([
       getQuotes(allTickers),
       // CDRs trade thin enough that 1mo has almost no real data to plot, verified directly, 1y does.
-      Promise.all(allTickers.map((ticker) => getHistory(ticker, ticker.endsWith(".NE") ? "1y" : "1mo"))),
+      // Checked by CDR list membership, not a ".TO" suffix, CDRs moved onto the TSX's own suffix, same as real Canadian stocks.
+      Promise.all(allTickers.map((ticker) => getHistory(ticker, isCdr(ticker) ? "1y" : "1mo"))),
       getPeriodChanges(watchlist),
       getPeriodChanges(commodityTickers),
       getQuotes(cryptoTickers),

@@ -15,7 +15,7 @@ import { Reveal } from "@/components/reveal";
 import { Tooltip } from "@/components/tooltip";
 import { AnalystConsensus, AnalystConsensusSkeleton } from "@/components/analyst-consensus";
 import { TradingViewChart } from "@/components/tradingview-chart";
-import { getUnderlyingTicker, getUnderlyingTvSymbol } from "@/lib/market/cdrs";
+import { getUnderlyingTicker, getUnderlyingTvSymbol, isCdr } from "@/lib/market/cdrs";
 import { StockLogo } from "@/components/stock-logo";
 import { IconChart, IconBarChart, IconWallet } from "@/components/icons";
 import Link from "next/link";
@@ -35,10 +35,11 @@ function formatLarge(n) {
 export default async function TickerPage({ params, searchParams }) {
   const { symbol } = await params;
   const ticker = symbol.toUpperCase();
-  // CDRs trade thin on Cboe Canada, verified directly: 1mo has ~5 real closes across every CDR checked
-  // (vs. 200+ over 1y), so the 1mo default that works fine for a normal US stock renders as basically
-  // empty for these, defaulting to a longer window that's actually verified to have real data to plot.
-  const { range = ticker.endsWith(".NE") ? "1y" : "1mo" } = await searchParams;
+  // CDRs trade thin, verified directly: 1mo has ~5 real closes across every CDR checked (vs. 200+ over
+  // 1y), so the 1mo default that works fine for a normal US stock renders as basically empty for these,
+  // defaulting to a longer window that's actually verified to have real data to plot. Checked by CDR
+  // list membership, not a ".TO" suffix, CDRs moved onto the TSX's own suffix, same as real Canadian stocks.
+  const { range = isCdr(ticker) ? "1y" : "1mo" } = await searchParams;
 
   const user = await getOptionalDiscordUser();
   const guildId = user ? await peekActiveGuildId() : null;
@@ -96,8 +97,8 @@ export default async function TickerPage({ params, searchParams }) {
                 <p className="text-xs text-text-muted mt-1">
                   Priced in {quote.currency}, not USD, converted amounts elsewhere on the
                   site may not match this figure directly.
-                  {ticker.toUpperCase().endsWith(".NE") &&
-                    " A .NE ticker is a CDR (Canadian Depositary Receipt), a CAD-hedged fractional share traded on Cboe Canada, not the original US-listed stock."}
+                  {isCdr(ticker) &&
+                    " This is a CDR (Canadian Depositary Receipt), a CAD-hedged fractional share traded on the TSX, not the original US-listed stock."}
                 </p>
               )}
               {quote.change != null && (
@@ -121,9 +122,9 @@ export default async function TickerPage({ params, searchParams }) {
               <RangeSelector ticker={ticker} active={range} />
             </div>
             <div className="glass rounded-lg p-4 mb-10">
-              {/* CDRs (.NE tickers) come back from Yahoo with exactly one point, the live quote and
-                  nothing else, at every interval and range, that's one real data point to plot, which
-                  still draws as a single flat dot/line, not an actual chart. */}
+              {/* CDRs come back from Yahoo with exactly one point, the live quote and nothing else,
+                  at every interval and range, that's one real data point to plot, which still draws
+                  as a single flat dot/line, not an actual chart. */}
               {history.length > 1 ? (
                 <PriceChart data={history} up={up} />
               ) : (

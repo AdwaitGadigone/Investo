@@ -3,7 +3,7 @@ import YahooFinance from "yahoo-finance2";
 
 const yf = new YahooFinance({ suppressNotices: ["yahooSurvey"] });
 
-// Yahoo only here, Finnhub has zero coverage of Canadian-listed tickers (.TO, .NE CDRs), bulk fetches stay simple.
+// Yahoo only here, Finnhub has zero coverage of Canadian-listed tickers (.TO stocks and CDRs alike), bulk fetches stay simple.
 export async function getQuotes(tickers) {
   if (tickers.length === 0) return [];
 

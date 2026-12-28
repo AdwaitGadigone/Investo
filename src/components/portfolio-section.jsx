@@ -132,7 +132,7 @@ export function PortfolioSection({
         <div className="flex items-center gap-2">
           <p className="font-display text-2xl font-bold tracking-tight">Your portfolio</p>
           {positions.length > 0 && (
-            <Tooltip text="Price is per share right now, Today is just today's move, P/L is the total gain or loss versus your average cost. Totals are converted to USD for positions priced in another currency. A .NE ticker is a CDR, a CAD-hedged Canadian version of a US stock, and a Short tag means P/L is inverted, it gains when the price drops." />
+            <Tooltip text="Price is per share right now, Today is just today's move, P/L is the total gain or loss versus your average cost. Totals are converted to USD for positions priced in another currency. A CDR is a CAD-hedged Canadian version of a US stock, and a Short tag means P/L is inverted, it gains when the price drops." />
           )}
         </div>
         {showViewAllLink && (
