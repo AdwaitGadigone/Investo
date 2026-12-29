@@ -4,10 +4,14 @@ import { getHistory } from "@/lib/market/yahoo";
 
 const yf = new YahooFinance({ suppressNotices: ["yahooSurvey"] });
 
+// Yahoo adds new fields now and then, and the library's strict check then throws away the whole list over
+// one unknown name. Every field used below is checked by hand anyway, so the strict check is off here.
+const SCREENER_OPTIONS = { validateResult: false };
+
 // Real, live "most actively traded" list, so "Popular right now" never runs out.
 export async function getMostActive(count = 25) {
   try {
-    const result = await yf.screener({ scrIds: "most_actives", count });
+    const result = await yf.screener({ scrIds: "most_actives", count }, undefined, SCREENER_OPTIONS);
     return result.quotes
       .filter((q) => q.symbol && q.shortName && q.regularMarketPrice != null)
       .map((q) => ({
@@ -25,7 +29,7 @@ export async function getMostActive(count = 25) {
 // Filters to real market-cap companies, the raw screener is mostly thin-volume microcaps.
 async function getScreenerByMarketCap(scrId, count = 40, limit = 5) {
   try {
-    const result = await yf.screener({ scrIds: scrId, count });
+    const result = await yf.screener({ scrIds: scrId, count }, undefined, SCREENER_OPTIONS);
     let quotes = result.quotes.filter(
       (q) => q.symbol && q.shortName && q.regularMarketPrice != null && q.marketCap != null && q.regularMarketChangePercent != null
     );

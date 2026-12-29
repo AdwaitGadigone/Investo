@@ -14,10 +14,7 @@ export function TickerAutocomplete({ name = "ticker", placeholder = "Ticker", cl
 
   useEffect(() => {
     const query = value.trim();
-    if (query.length === 0) {
-      setResults([]);
-      return;
-    }
+    if (query.length === 0) return;
 
     const timeout = setTimeout(async () => {
       latestQuery.current = query;
@@ -49,6 +46,11 @@ export function TickerAutocomplete({ name = "ticker", placeholder = "Ticker", cl
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
+          if (!e.target.value.trim()) {
+            // Forgets the pending query too, so a late response can't reopen the dropdown on an empty box.
+            latestQuery.current = "";
+            setResults([]);
+          }
           setOpen(true);
         }}
         onFocus={() => setOpen(true)}

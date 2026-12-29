@@ -54,7 +54,7 @@ export default async function TickerOpengraphImage({ params }) {
         />
 
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <img src={logoSrc} width={56} height={42} />
+          <img src={logoSrc} alt="" width={56} height={42} />
           <div style={{ display: "flex", fontSize: 32, fontWeight: 700, color: "#f2f2f0", letterSpacing: -1 }}>
             INVEST<span style={{ color: "#0ca30c" }}>O</span>
           </div>

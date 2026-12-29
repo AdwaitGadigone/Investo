@@ -34,7 +34,7 @@ export default async function OpengraphImage() {
           }}
         />
         <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <img src={logoSrc} width={140} height={105} />
+          <img src={logoSrc} alt="" width={140} height={105} />
           <div style={{ display: "flex", fontSize: 108, fontWeight: 800, color: "#f2f2f0", letterSpacing: -2 }}>
             INVEST
             <span style={{ color: "#0ca30c" }}>O</span>

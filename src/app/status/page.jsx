@@ -3,6 +3,9 @@ import { Wordmark } from "@/components/wordmark";
 import { GradientBlobs } from "@/components/gradient-blobs";
 import { BackButton } from "@/components/back-button";
 
+// Without this the page is built once and keeps showing the status from that moment.
+export const dynamic = "force-dynamic";
+
 // Anything past this many minutes without a heartbeat means the bot process is down or hung, not just mid-cycle.
 const HEARTBEAT_STALE_MINUTES = 5;
 
@@ -26,6 +29,8 @@ function StatusRow({ label, ok, detail }) {
 export default async function StatusPage() {
   const [dbOk, heartbeat] = await Promise.all([pingDatabase(), getBotHeartbeat()]);
 
+  // Runs once per request on the server, so reading the clock here is safe.
+  // eslint-disable-next-line react-hooks/purity
   const minutesSinceHeartbeat = heartbeat ? (Date.now() - new Date(heartbeat).getTime()) / 60000 : null;
   const botOk = minutesSinceHeartbeat != null && minutesSinceHeartbeat < HEARTBEAT_STALE_MINUTES;
 

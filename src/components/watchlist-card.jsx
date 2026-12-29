@@ -7,6 +7,7 @@ import { StockLogo } from "@/components/stock-logo";
 import { Tooltip } from "@/components/tooltip";
 import { IconX } from "@/components/icons";
 import { removeWatchlistTicker } from "@/lib/actions/watchlist";
+import { formatSignedPrice } from "@/lib/format-currency";
 
 export function WatchlistCard({ ticker, quote, history, index, large = false, periodChange, periodLabel = "today" }) {
   const pct = periodChange ? periodChange.pct : quote?.changePct;
@@ -57,7 +58,7 @@ export function WatchlistCard({ ticker, quote, history, index, large = false, pe
                 </span>
                 {amount != null && (
                   <span className={`font-mono text-xs opacity-80 ${up ? "text-gain" : "text-loss"}`}>
-                    ({up ? "+" : ""}${amount.toFixed(2)}) {periodLabel}
+                    ({formatSignedPrice(amount)}) {periodLabel}
                   </span>
                 )}
                 <Tooltip text={`Change over the selected time span (${periodLabel}), pick a different one above`} />

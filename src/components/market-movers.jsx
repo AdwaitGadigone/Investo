@@ -7,6 +7,7 @@ import { Tooltip } from "@/components/tooltip";
 import { Sparkline } from "@/components/sparkline";
 import { StockLogo } from "@/components/stock-logo";
 import { PeriodPills } from "@/components/period-pills";
+import { formatSignedPrice } from "@/lib/format-currency";
 
 const EXPLAINERS = {
   "Top Gainers": "Biggest % price increase over the period picked above, filtered to real, well-known companies (not thin-volume microcaps).",
@@ -42,7 +43,7 @@ function MoverList({ title, rows, badge }) {
           {rows.map((row) => {
             const up = row.changePct >= 0;
             const pctText = `${up ? "+" : ""}${row.changePct.toFixed(2)}%`;
-            const dollarText = row.change != null ? `${up ? "+" : ""}$${row.change.toFixed(2)}` : "";
+            const dollarText = row.change != null ? formatSignedPrice(row.change) : "";
             return (
               <Link
                 key={row.ticker}

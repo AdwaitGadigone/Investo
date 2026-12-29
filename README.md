@@ -8,6 +8,12 @@ it's there in Discord a second later, and the other way around. There's no separ
 create, signing in here is just Discord OAuth. Works for any server that has the bot added, not
 just one, sign in and pick which of your servers to view if you're in more than one.
 
+![Investo home page](docs/home.png)
+
+| What's moving today | One stock up close |
+|---|---|
+| ![Dashboard with the top gainers and losers](docs/dashboard.png) | ![Shopify's price and chart](docs/ticker.png) |
+
 ## What it does
 
 - **Watchlist**: track tickers, live prices, and daily % / $ change

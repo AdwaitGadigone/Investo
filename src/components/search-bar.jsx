@@ -17,10 +17,7 @@ export function SearchBar({ className = "" }) {
   // Debounced, so a fast typer doesn't fire a network request per keystroke.
   useEffect(() => {
     const query = value.trim();
-    if (query.length === 0) {
-      setResults([]);
-      return;
-    }
+    if (query.length === 0) return;
 
     const timeout = setTimeout(async () => {
       latestQuery.current = query;
@@ -49,10 +46,16 @@ export function SearchBar({ className = "" }) {
     return () => document.removeEventListener("mousedown", handleClick);
   }, []);
 
+  // Forgets the pending query too, so a late response can't reopen the dropdown on an empty box.
+  const clearResults = () => {
+    latestQuery.current = "";
+    setResults([]);
+  };
+
   const goToTicker = (symbol) => {
     router.push(`/ticker/${encodeURIComponent(symbol)}`);
     setValue("");
-    setResults([]);
+    clearResults();
     setOpen(false);
   };
 
@@ -101,6 +104,7 @@ export function SearchBar({ className = "" }) {
             value={value}
             onChange={(e) => {
               setValue(e.target.value);
+              if (!e.target.value.trim()) clearResults();
               setOpen(true);
             }}
             onFocus={() => setOpen(true)}

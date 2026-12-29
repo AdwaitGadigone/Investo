@@ -6,6 +6,7 @@ import { motion } from "motion/react";
 import { Sparkline } from "@/components/sparkline";
 import { StockLogo } from "@/components/stock-logo";
 import { PeriodPills } from "@/components/period-pills";
+import { formatSignedPrice } from "@/lib/format-currency";
 
 export function TopPerformers({ data, compact = false, className = "mb-12" }) {
   // Day defaults to empty on weekends/holidays when markets are closed, week always has something to show.
@@ -33,7 +34,7 @@ export function TopPerformers({ data, compact = false, className = "mb-12" }) {
           {rows.map((row, i) => {
             const up = row.changePct >= 0;
             const pctText = `${up ? "+" : ""}${row.changePct.toFixed(1)}%`;
-            const dollarText = row.change != null ? `${up ? "+" : ""}$${row.change.toFixed(2)}` : "";
+            const dollarText = row.change != null ? formatSignedPrice(row.change) : "";
             return (
               <Link
                 key={row.ticker}
@@ -87,7 +88,7 @@ export function TopPerformers({ data, compact = false, className = "mb-12" }) {
                   </p>
                   {row.change != null && (
                     <p className={`font-mono text-xs opacity-80 ${up ? "text-gain" : "text-loss"}`}>
-                      {up ? "+" : ""}${row.change.toFixed(2)}
+                      {formatSignedPrice(row.change)}
                     </p>
                   )}
                 </motion.div>
