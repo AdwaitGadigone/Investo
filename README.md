@@ -1,6 +1,6 @@
 # Investo
 
-**Live site: [tradeinvesto.xyz](https://tradeinvesto.xyz)**
+**Live site: [tradeinvesto.xyz](https://tradeinvesto.xyz)** · **[Watch the demo](https://www.youtube.com/watch?v=Ic9vDi_w7k0)**
 
 Investo is a stock and crypto tracker that lives in two places at once: a Discord bot and this
 website, both reading and writing the same data. Add a ticker to your watchlist on the site and
