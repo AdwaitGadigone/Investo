@@ -6,10 +6,11 @@ const client = process.env.GEMINI_API_KEY
   ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
   : null;
 
-// Tried in order. The main model gets overloaded and can hang for over a minute, so each one gets a
-// short limit and the lighter model steps in, otherwise the AI Take silently vanishes from every page.
+// Tried in order. The main model only allows 20 free requests a day and can hang for over a minute when
+// it's overloaded, so the lighter one steps in, otherwise the AI Take silently vanishes from every page.
 const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
-const MODEL_TIMEOUT = 8000;
+// Google rejects anything under 10 seconds with a 400.
+const MODEL_TIMEOUT = 12000;
 
 const SYSTEM_PROMPT =
   "You write short, plain-English stock analysis summaries for casual investors, not " +
