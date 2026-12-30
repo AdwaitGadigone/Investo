@@ -6,6 +6,11 @@ const client = process.env.GEMINI_API_KEY
   ? new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY })
   : null;
 
+// Tried in order. The main model gets overloaded and can hang for over a minute, so each one gets a
+// short limit and the lighter model steps in, otherwise the AI Take silently vanishes from every page.
+const MODELS = ["gemini-flash-latest", "gemini-flash-lite-latest"];
+const MODEL_TIMEOUT = 8000;
+
 const SYSTEM_PROMPT =
   "You write short, plain-English stock analysis summaries for casual investors, not " +
   "professionals. You'll get the current price and today's change, the " +
@@ -72,27 +77,35 @@ export async function generateAnalystTake(ticker, name, quote, trends, news) {
 
   if (isRateLimited()) return null;
 
-  try {
-    const response = await client.models.generateContent({
-      model: "gemini-flash-latest",
-      contents: buildPrompt(ticker, name, quote, trends, news),
-      config: {
-        systemInstruction: SYSTEM_PROMPT,
-        // Covers both the answer and Gemini's internal "thinking" tokens, which share this budget.
-        maxOutputTokens: 2048,
-      },
-    });
-    const text = response.text?.trim() || null;
-    if (text) {
-      // Prunes expired entries on write instead of a separate cleanup task, keeps this map from growing forever.
-      for (const [key, value] of takeCache) {
-        if (Date.now() >= value.expires) takeCache.delete(key);
-      }
-      takeCache.set(ticker, { text, expires: Date.now() + CACHE_TTL });
+  const prompt = buildPrompt(ticker, name, quote, trends, news);
+  let text = null;
+  for (const model of MODELS) {
+    try {
+      const response = await client.models.generateContent({
+        model,
+        contents: prompt,
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
+          // Covers both the answer and Gemini's internal "thinking" tokens, which share this budget.
+          maxOutputTokens: 2048,
+          // One attempt, the SDK's own retries are what used to stack up into minutes.
+          httpOptions: { timeout: MODEL_TIMEOUT, retryOptions: { attempts: 1 } },
+        },
+      });
+      text = response.text?.trim() || null;
+      if (text) break;
+    } catch (error) {
+      // The rest of the ticker page should still work fine, so log it and try the next model.
+      console.error(`AI Take failed on ${model}:`, error.message);
     }
-    return text;
-  } catch {
-    // The rest of the ticker page should still work fine, just skip this one section.
-    return null;
   }
+
+  if (text) {
+    // Prunes expired entries on write instead of a separate cleanup task, keeps this map from growing forever.
+    for (const [key, value] of takeCache) {
+      if (Date.now() >= value.expires) takeCache.delete(key);
+    }
+    takeCache.set(ticker, { text, expires: Date.now() + CACHE_TTL });
+  }
+  return text;
 }
